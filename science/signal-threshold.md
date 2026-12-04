@@ -70,7 +70,7 @@ For any fixed $`\gamma\gt 0`$, scale the expected copy count by defining $`Z=e^\
 Z'=H_\gamma Z+e'^\gamma/D,\qquad \log H_\gamma=[2b-\gamma a+\gamma bx+O(e)]u.
 ```
 
-Improving stages move the error by at most a constant times $`e^2`$. Thus the first error at or below a small fixed cutoff $`e_*`$ is in $`[e_*/2,e_*]$ by monotonicity of the accepted population. The same bound gives $`e'/\epsilon\to 1`$ uniformly at the first crossing of a target $`\epsilon`$. The cumulative sum of stage errors in the region diverges uniformly as $`\epsilon`$ tends to zero, since $`\Delta t=O(e)`$ and $`t`$ diverges.
+Improving stages move the error by at most a constant times $`e^2`$. Thus the first error at or below a small fixed cutoff $`e_*`$ is in $`[e_*/2,e_*]`$ by monotonicity of the accepted population. The same bound gives $`e'/\epsilon\to 1`$ uniformly at the first crossing of a target $`\epsilon`$. The cumulative sum of stage errors in the region diverges uniformly as $`\epsilon`$ tends to zero, since $`\Delta t=O(e)`$ and $`t`$ diverges.
 
 ### Above the threshold
 
