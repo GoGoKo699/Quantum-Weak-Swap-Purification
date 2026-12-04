@@ -56,7 +56,10 @@ The textbook's probability and convexity tools help turn a local gain
 into a resource claim. The project determines how the filter should
 weaken as the target is approached and counts failed attempts with a
 renewal recurrence. This adds an asymptotic law for expected raw-copy
-cost to the single-branch calculation. [Sample cost](../science/sample-cost.md)
+cost to the single-branch calculation. Conditioning on the history of each
+attempt then reduces adaptive policies to those branches. Scaling the
+renewal equation by the held error exposes the balance between the gain
+and the price of rejection. [Sample cost](../science/sample-cost.md) · [Signal threshold](../science/signal-threshold.md)
 
 For an estimate-and-prepare receiver, the uniform pure-state moment is a
 symmetric projector divided by its dimension. The project bounds the

@@ -2,7 +2,9 @@
 
 How much quantum memory does it take to recover an unknown pure state from noisy copies arriving one at a time? A **weak SWAP measurement** purifies the state while holding just one data register between arrivals. Each accepted step uses a fresh copy and makes the retained state purer. The measurement gets weaker as the retained state improves.
 
-For a fixed depolarizing signal weight greater than one half, the protocol uses an expected number of fresh copies proportional to the inverse target infidelity, with a constant independent of the state dimension. This count includes all failed attempts. A round uses the retained register, one incoming register, and a disposable control qubit. The output is a physical state on the retained system.
+The optimal expected copy count for this filter with discard on rejection has a sharp threshold in the input signal weight. Write `s` for the signal weight and `b = (1 − s)(1 − 1/d)` for the raw infidelity. Above `s = b`, the cost is proportional to inverse target infidelity. At `s = b` it has an additional squared logarithm. Below `s = b` it grows as the inverse target infidelity to the power `b/s`. The count includes all failed attempts. A round uses the retained register, one incoming register, and a disposable control qubit. [Optimal cost and schedules](science/signal-threshold.md)
+
+For fixed signal weight greater than one half, the inverse-infidelity bound holds with a constant independent of dimension. The output is a physical state on the retained register.
 
 | Dimension | Target infidelity | Weak-SWAP expected copies | Measure-and-prepare lower bound |
 | --- | ---: | ---: | ---: |
@@ -13,7 +15,7 @@ These are ideal-model calculations at signal weight 0.80. The benchmark permits 
 
 ## Run the weak SWAP protocol
 
-1. **Plan the accepted stages.** Given the dimension `d`, signal weight `s` and target infidelity, start from the fresh-copy overlap `p = s + (1 − s)/d`. When `s + p > 1`, use `η = (s + p − 1)/(2s)` in the [strength schedule](science/sample-cost.md#schedule-and-accepted-trajectory). Precompute the strengths and the stopping stage using the [accepted-state update](science/weak-swap.md#one-round). The controller tracks the modeled overlap by counting consecutive successes in the current attempt.
+1. **Plan the accepted stages.** Given the dimension `d`, signal weight `s` and target infidelity, start from the fresh-copy overlap `p = s + (1 − s)/d`. Choose the [schedule for the input signal](science/signal-threshold.md#schedules). Precompute the strengths and the stopping stage using the [accepted-state update](science/weak-swap.md#one-round). The controller tracks the modeled overlap by counting consecutive successes in the current attempt.
 2. **Load one copy and filter each arrival.** Put the first raw copy in memory. For each next copy, initialize a control qubit to zero and apply `Ry(2 arcsin(sqrt(u)))` at the strength `u` for the current stage. SWAP the two data registers conditioned on control one, undo the rotation and measure the control in the zero–one basis.
 3. **Keep or restart.** On zero, discard the incoming register, keep the stored qudit and advance one stage. On one, discard both registers and start the schedule again with the next raw copy. Return the stored qudit as soon as the modeled infidelity meets the target, including immediately after loading if the raw copy already qualifies. The control bit governs the schedule. The data qudit stays unmeasured.
 
@@ -24,6 +26,7 @@ Each filter uses one controlled register SWAP and a disposable control. Count ev
 - [Model and results](science/model.md) defines the input stream, the output guarantee and the resource counts.
 - [The weak SWAP instrument](science/weak-swap.md) derives the exact update and explains the fidelity ceiling of repeatedly projecting onto the symmetric subspace.
 - [Sample cost](science/sample-cost.md) proves the scaling, including failed attempts and the dimension-uniform bound.
+- [Signal threshold](science/signal-threshold.md) gives matching achievable costs and converses for all three signal regimes.
 - [Storage noise](science/robustness.md) analyzes an independent depolarization model for the retained system.
 - [Related work](references/RELATED_WORK.md) compares the protocol with recursive and collective purification.
 
@@ -35,6 +38,7 @@ Run the finite checks from the repository root with:
 
 ```bash
 python3 verification/check_protocol.py
+python3 verification/check_signal_threshold.py
 ```
 
 See the [verification guide](verification/README.md) for what the checks cover.
