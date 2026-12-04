@@ -296,25 +296,25 @@ This route gives 30 milestones for weak-SWAP purification. The first 12 build th
 
 **Central question.** When does the expected copy count grow as the reciprocal of target infidelity?
 
-**Understanding target.** Analyze the scaled expected cost near the target. Identify the positive difference between gain and failure coefficients that yields a finite asymptotic constant.
+**Understanding target.** Analyze the scaled expected cost near the target. Identify the difference between the gain and restart coefficients above threshold, then use the monotonicity of each step to explain why history-dependent restarts cannot improve the leading constant.
 
 **Prerequisites.** [M21](#m21-small-error-dynamics), [M22](#m22-heralds-along-a-successful-attempt), [M23](#m23-exact-renewal-accounting).
 
 **Conceptual connection.** The success dynamics alone give the number of accepted stages. The renewal calculation supplies the coefficient that accounts for all discarded inputs.
 
-**Sources.** [Sample cost](../science/sample-cost.md). Watrous §§1.2.1–1.2.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
+**Sources.** [Sample cost](../science/sample-cost.md) · [Adaptive converse](../science/signal-threshold.md#reduce-adaptive-policies-to-paths). Watrous §§1.2.1–1.2.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
 
 ### M25 Source quality and dimension
 
-**Central question.** Which asymptotic conclusions are uniform in dimension?
+**Central question.** How does source quality change the copy cost, and which conclusion is uniform in dimension?
 
-**Understanding target.** Distinguish the coefficient for fixed dimension and signal weight from the inverse-infidelity bound for fixed signal weight above one half uniformly over dimension. Connect one retained qudit to its logarithmic encoding size in qubits.
+**Understanding target.** Put $`b=1-p`$ and compare the renewal law for $`s\gt b`$, $`s=b`$ and $`s\lt b`$. Identify the squared logarithm at the threshold and the power $`b/s`$ below it. Distinguish these fixed-dimension asymptotics from the bound uniform in dimension at fixed signal above one half. Count the qubits needed to hold one qudit.
 
 **Prerequisites.** [M12](#m12-the-streaming-task), [M19](#m19-scheduling-a-positive-gain), [M24](#m24-the-inverse-infidelity-cost-law).
 
 **Conceptual connection.** The resulting reduction is in the number of coherent data registers as accuracy increases, with the register dimension explicitly counted.
 
-**Sources.** [Sample cost](../science/sample-cost.md). Watrous §§1.2.2 and 2.1.1–2.1.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
+**Sources.** [Signal threshold](../science/signal-threshold.md) · [Uniform cost bound](../science/sample-cost.md#uniformity-and-physical-cost). Watrous §§1.2.2 and 2.1.1–2.1.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
 
 ### M26 Output from a classical record
 
@@ -368,7 +368,7 @@ This route gives 30 milestones for weak-SWAP purification. The first 12 build th
 
 **Central question.** How do the coherent branch, the restart law and the comparison fit together?
 
-**Understanding target.** Explain the mechanism from the controlled SWAP through release after the required successful stages. State the source promise, persistent workspace, strongest proved cost regime and exact class of the lower-bound comparison.
+**Understanding target.** Explain the mechanism from the controlled SWAP through release after the required successful stages. State the source promise, persistent workspace and all three optimal cost regimes for the restart architecture. State the output restriction used in the separate measure-and-prepare comparison.
 
 **Prerequisites.** [M18](#m18-acceptance-after-sector-measurement), [M19](#m19-scheduling-a-positive-gain), [M24](#m24-the-inverse-infidelity-cost-law), [M25](#m25-source-quality-and-dimension), [M28](#m28-from-records-to-expected-copies), [M29](#m29-finite-evidence-and-physical-implementation).
 

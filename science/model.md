@@ -25,7 +25,9 @@ Let $`N_\epsilon`$ be the random number of raw copies consumed until an output w
 =\frac{1-p}{(s+p-1)^2}.
 ```
 
-In terms of the input weight, the condition is $`s\gt (d-1)/(2d-1)`$. For fixed $`s\gt 1/2`$ the bound $`\mathbb E[N_\epsilon]=O_s(1/\epsilon)`$ holds uniformly over all $`d\ge 2`$. The equality gives the constant of the specified schedule. The [sample-cost proof](sample-cost.md) accounts for rejected rounds and distinguishes expected sample cost from coherence time.
+In terms of the input weight, the condition is $`s\gt (d-1)/(2d-1)`$. For fixed $`s\gt 1/2`$ the bound $`\mathbb E[N_\epsilon]=O_s(1/\epsilon)`$ holds uniformly over all $`d\ge 2`$. The [sample-cost proof](sample-cost.md) accounts for rejected rounds and distinguishes expected sample cost from coherence time.
+
+The [signal-threshold proof](signal-threshold.md) shows that the coefficient in this regime is optimal over choices of strength for the ideal weak-SWAP instrument with discard on rejection. At $`s=1-p`$ the optimal expected cost has an additional squared logarithm, and below threshold it is of order $`\epsilon^{-(1-p)/s}`$ at fixed $`d,s`$. The converse allows adaptation across attempts and counts every discarded copy.
 
 A [measure-and-prepare receiver](measure-prepare.md) must use at least $`(d-1)/\epsilon-d`$ copies in expectation on average over Haar-random targets. This includes receivers with collective measurements and variable stopping times, provided the final state is prepared entirely from a classical transcript. A worst-case infidelity guarantee implies the same lower bound on worst-case expected sample usage. A hybrid receiver that keeps an incoming quantum system for output after consulting the record lies outside this benchmark.
 

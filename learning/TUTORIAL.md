@@ -80,11 +80,24 @@ W_0=1,\qquad W_{k+1}=\frac{W_k+1}{D_k}.
 
 Every attempt to advance one stage pays the cost of reaching the current
 stage and drawing one more copy. A failed attempt requires both payments
-again. For the stated input-quality regime, the exact recurrence has
-expected cost proportional to $`1/\epsilon`$ at target infidelity
-$`\epsilon`$. One coherent data register is held between arrivals.
-The fresh register and one control qubit are needed during each step.
-[Cost law and regime](../science/sample-cost.md)
+again. One coherent data register is held between arrivals. The fresh
+register and one control qubit are needed during each step.
+
+## Why the input signal sets a threshold
+
+Let $`b=1-p`$ be the raw infidelity. For small strength $`u`$ near the target,
+the leading fractional improvement in stored error is $`2su`$, before the
+quadratic cost of replacing part of the stored state. The leading rejection
+probability is $`2bu`$. The recurrence for the product of stored error and
+expected copies compares these terms.
+
+If $`s\gt b`$, the gain can outweigh the restart penalty and the optimal
+expected cost grows as $`1/\epsilon`$. At $`s=b`$ the leading terms match.
+The critical schedule uses a strength of order $`e/\log(1/e)`$ and attains
+the optimal leading coefficient. The copy cost has an additional squared
+logarithm. If $`s\lt b`$, a smaller, power-dependent
+strength attains the optimal cost order $`\epsilon^{-b/s}`$. For a qubit
+the critical signal is $`s=1/3`$. [Schedules and proof](../science/signal-threshold.md)
 
 ## When storage weakens the state
 

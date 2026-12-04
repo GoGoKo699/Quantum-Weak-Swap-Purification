@@ -1,6 +1,6 @@
 # Expected sample cost
 
-This proof uses the [accepted-state and success-probability equations](weak-swap.md). It accounts for the entire sequence of raw copies, including the ones discarded on unsuccessful attempts.
+This proof uses the [accepted-state and success-probability equations](weak-swap.md) to evaluate the inverse-infidelity schedule when the signal is above threshold. It accounts for the entire sequence of raw copies, including the ones discarded on unsuccessful attempts. The [signal-threshold proof](signal-threshold.md) gives the adaptive converse and the schedules at weaker signals.
 
 ## Schedule and accepted trajectory
 
