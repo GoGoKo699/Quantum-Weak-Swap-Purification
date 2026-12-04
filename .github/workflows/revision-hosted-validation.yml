@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      CAPTURE_REVISION: 'f8f34dce40f2279d458fa9b88b37f69aea87123f'
-      CAPTURE_TREE: 'c3d21f603b9a964a51e7a4e7a1ae5f4f121c3a04'
+      CAPTURE_REVISION: 'e11a96380f73a414017e056cd5d59e3862b90e2b'
+      CAPTURE_TREE: 'f089ecc5e8078f56790a21634468f872a6b913eb'
       CAPTURE_CONTRACT: ''
     steps:
       - name: Check out the validation helpers
