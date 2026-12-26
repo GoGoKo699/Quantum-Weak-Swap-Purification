@@ -1,6 +1,6 @@
 # Project understanding map
 
-This route gives 30 milestones for weak-SWAP purification. The first 12 build the quantum and statistical setting. The last 18 follow one operation through the proof of its sample cost, then relate it to the measure-and-prepare benchmark. The [Watrous bridge](WATROUS_BRIDGE.md) maps the relevant parts of the single educational anchor, and the [tutorial](TUTORIAL.md) gives a complete worked first step.
+This route gives 30 milestones for weak-SWAP purification. The first 12 build the quantum and statistical setting. The last 18 follow one operation through the proof of its sample cost, then compare classical output and alternative ways to use one noisy qubit. The [Watrous bridge](WATROUS_BRIDGE.md) maps the relevant parts of the single educational anchor, and the [tutorial](TUTORIAL.md) gives a complete worked first step.
 
 | Milestones | Connection |
 |---|---|
@@ -356,23 +356,23 @@ This route gives 30 milestones for weak-SWAP purification. The first 12 build th
 
 **Central question.** What can a finite calculation or an imperfect control establish?
 
-**Understanding target.** Read the verified finite example as an evaluation of the model and recurrence. In the per-stage storage model, relate the square-root infidelity floor to the balance between quadratic gain and linear depolarization loss. Identify the relative strength and storage budgets that preserve inverse-infidelity sample scaling.
+**Understanding target.** Read the verified finite example as an evaluation of the model and recurrence. In the per-stage storage model, relate the square-root infidelity floor to the balance between quadratic gain and linear depolarization loss. Identify the relative strength and storage budgets that preserve inverse-infidelity sample scaling. For a qubit of raw overlap 3/4, distinguish the root for the population after a gap from the attainable limit at immediate release.
 
 **Prerequisites.** [M20](#m20-a-complete-one-step-example), [M21](#m21-small-error-dynamics), [M23](#m23-exact-renewal-accounting), [M25](#m25-source-quality-and-dimension), [M28](#m28-from-records-to-expected-copies).
 
 **Conceptual connection.** The weak gain at high fidelity makes error models consequential. Numerical checks, analytic laws and physical implementations have different evidence requirements.
 
-**Sources.** [Robustness](../science/robustness.md) · [verification guide](../verification/README.md). Watrous §§2.2.1 and 2.3.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
+**Sources.** [Robustness](../science/robustness.md) · [Exact restart floor](../science/noisy-comparison.md#exact-restart-floor-with-immediate-release) · [verification guide](../verification/README.md). Watrous §§2.2.1 and 2.3.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
 
 ### M30 The complete scientific result
 
 **Central question.** How do the coherent branch, the restart law and the comparison fit together?
 
-**Understanding target.** Explain the mechanism from the controlled SWAP through release after the required successful stages. State the source promise, persistent workspace and all three optimal cost regimes for the restart architecture. State the output restriction used in the separate measure-and-prepare comparison.
+**Understanding target.** Explain the mechanism from the controlled SWAP through release after the required successful stages. State the source promise, persistent workspace and all three optimal cost regimes for the restart architecture. State the output restriction used in the separate measure-and-prepare comparison. Explain how a more general one-qubit receiver beats the restart floor at $`\lambda=N^{-3/2}`$ by estimating an axis and damping the final correction.
 
 **Prerequisites.** [M18](#m18-acceptance-after-sector-measurement), [M19](#m19-scheduling-a-positive-gain), [M24](#m24-the-inverse-infidelity-cost-law), [M25](#m25-source-quality-and-dimension), [M28](#m28-from-records-to-expected-copies), [M29](#m29-finite-evidence-and-physical-implementation).
 
 **Conceptual connection.** The whole account connects a controllable single interaction to a streaming memory reduction and a charged statistical comparison.
 
-**Sources.** [Model](../science/model.md) · [connected scientific account](../science/README.md) · [worked tutorial](TUTORIAL.md). Watrous §§2.1–2.3 and 7.1–7.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
+**Sources.** [Model](../science/model.md) · [connected scientific account](../science/README.md) · [noisy qubit comparison](../science/noisy-comparison.md) · [worked tutorial](TUTORIAL.md). Watrous §§2.1–2.3 and 7.1–7.2 via the [anchor bridge](WATROUS_BRIDGE.md#targeted-reading).
 

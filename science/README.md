@@ -1,3 +1,5 @@
 # Scientific account
 
 The [model](model.md) states the purification task and counts the quantum storage and incoming copies. The [weak SWAP instrument](weak-swap.md) gives the circuit and exact accepted-state update. The [renewal calculation](sample-cost.md) turns those single-step equations into the expected number of input copies. The [signal threshold](signal-threshold.md) gives the optimal ideal cost across all input signal weights, including adaptive choices of filtering strength. The [measure-and-prepare comparison](measure-prepare.md) treats receivers that prepare an output from their classical record. The [storage and control analysis](robustness.md) treats imperfections within the same filtering architecture.
+
+The [qubit comparison](noisy-comparison.md) gives the exact restart infimum at small positive replacement rates with storage between arrivals. It explains why a receiver that learns the axis and stores an amplified correction can cross that floor with the same one retained qubit.

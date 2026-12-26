@@ -111,6 +111,18 @@ strength is bounded at a sufficiently small multiple of
 $`\epsilon^2`$ and the implemented SWAP strength stays in the
 proved relative-error interval. [Control and storage analysis](../science/robustness.md)
 
+### Two different times to read out a qubit
+
+Change the raw overlap to $`3/4`$ and take $`\lambda=0.001`$ in each gap. A seed begins with error $`0.25`$ and reaches the first filter with error $`0.25025`$. At the optimal constant strength for the limiting floor, a long run of successes approaches error $`0.02162169`$ just after acceptance. If you wait one more gap, the error becomes
+
+```math
+0.999(0.02162169)+0.001/2\approx 0.02210007 .
+```
+
+The smaller value is the infimum for immediate return. Even the best sequence of strengths cannot force the filter below it. The calculation lets the filter retry with a finite expected copy count for each prescribed path length.
+
+A receiver that learns the axis from some inputs can store a correction to its estimate instead of trying to make the retained state as pure as possible at every step. If it amplifies the correction by $`L`$ before damping, the final channel divides coherence by $`L`$ and excited population by $`L^2`$. This also suppresses an excitation from an unobserved replacement. [Exact floor and fixed-budget comparison](../science/noisy-comparison.md)
+
 ## What the comparison establishes
 
 For $`d=16`$ and $`s=0.8`$, evaluating the ideal recurrence

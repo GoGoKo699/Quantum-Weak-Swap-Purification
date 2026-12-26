@@ -13,6 +13,12 @@ For fixed signal weight greater than one half, the inverse-infidelity bound hold
 
 These are ideal-model calculations at signal weight 0.80. The benchmark permits collective measurements and adaptive stopping, then prepares the output from the classical record. See [the benchmark and its scope](science/measure-prepare.md).
 
+## How much storage noise can one qubit tolerate?
+
+Take qubits of spectrum $`(3/4,1/4)`$. Replace the stored qubit by $`I/2`$ independently with probability $`N^{-3/2}`$ in every gap, without a flag. Even with unlimited retries, the restart filter has an infidelity floor asymptotic to $`N^{-3/4}/\sqrt{2}`$. A different operation on the same size memory attains $`(1+o(1))/N`$ using exactly $`N`$ copies. It estimates the axis, amplifies the correction by coherent exchange, then damps the stored excitation before release.
+
+[Exact filter floor and comparison](science/noisy-comparison.md) · [General one-qubit threshold in Quantum Purification Memory](https://github.com/GoGoKo699/Quantum-Purification-Memory/blob/main/science/noisy-memory.md)
+
 ## Run the weak SWAP protocol
 
 1. **Plan the accepted stages.** Given the dimension `d`, signal weight `s` and target infidelity, start from the fresh-copy overlap `p = s + (1 − s)/d`. Choose the [schedule for the input signal](science/signal-threshold.md#schedules). Precompute the strengths and the stopping stage using the [accepted-state update](science/weak-swap.md#one-round). The controller tracks the modeled overlap by counting consecutive successes in the current attempt.
@@ -39,6 +45,7 @@ Run the finite checks from the repository root with:
 ```bash
 python3 verification/check_protocol.py
 python3 verification/check_signal_threshold.py
+python3 verification/check_storage_comparison.py
 ```
 
 See the [verification guide](verification/README.md) for what the checks cover.

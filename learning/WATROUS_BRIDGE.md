@@ -67,3 +67,14 @@ fidelity score separately for every measurement record, including records
 that stop after different numbers of specimens. Convexity converts that
 bound into a lower bound in terms of the expected number of copies.
 [Measure and prepare](../science/measure-prepare.md)
+
+## Storage and final damping
+
+Use the channel and Kraus representations in §§2.2.1–2.2.3 to compare two operations in a learned basis. The gap channel mixes the state with $`I/2`$ without revealing the choice. For damping, use
+
+```math
+K_0=|0\rangle\langle 0|+L^{-1}|1\rangle\langle 1|,\qquad
+K_1=\sqrt{1-L^{-2}}\,|0\rangle\langle 1|.
+```
+
+Check that the effects sum to the identity. Tracing over the Kraus label leaves the excited population divided by $`L^2`$ and the coherence divided by $`L`$. This calculation explains why an amplified correction survives the final channel. The [qubit comparison](../science/noisy-comparison.md) places the same gap noise after a raw seed and after an intermediate accepted filter, and derives the resulting restart limit.

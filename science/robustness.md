@@ -38,6 +38,8 @@ Let $`a_*=\sqrt{b_d(1-p)}/s`$. At $`r_-=1-(1-\delta)a_*\sqrt{\lambda}`$, for any
 
 For achievability use $`u=g(r)/2`$ and stop at infidelity at most $`(1+\delta)a_*\sqrt{\lambda}`$. Away from $`r=1`$ the ideal increment is strictly positive and dominates sufficiently small storage error. At small $`e`$ above the target, the ideal increment is $`[s^2/(1-p)+O(e)]e^2`$. Choose a small fixed cutoff so that its coefficient exceeds $`s^2/[(1-p)(1+\delta)^2]`$ by a positive constant. Then it dominates the storage loss uniformly up to the target. The increment has a positive minimum on the closed interval from seed to target for each fixed, sufficiently small $`\lambda`$. Finitely many consecutive accepted stages therefore reach the target, at finite expected cost upon restarting. Taking $`\delta`$ arbitrarily small proves the coefficient.
 
+For $`d=2`$ and $`s=1/2`$, the [exact restart floor](noisy-comparison.md#exact-restart-floor-with-immediate-release) includes storage immediately after loading the seed and omits the last storage step. Its leading coefficient is $`1/\sqrt{2}`$. A [receiver that estimates the axis](noisy-comparison.md#why-a-learned-axis-changes-the-result) can improve on this floor with the same storage dimension.
+
 ## Linear sample cost with a storage budget
 
 When $`s+p\gt 1`$, choose the noiseless schedule parameter $`\eta_0=(s+p-1)/(2s)`$. For a target $`\epsilon`$, the expected raw-copy count remains $`O(1/\epsilon)`$ if $`\lambda\le\kappa\epsilon^2`$ for any fixed
